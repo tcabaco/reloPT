@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#161d38" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Horizon — road to Dec 19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --night:#161d38;
+    --night-2:#24304f;
+    --paper:#f6f1e8;
+    --paper-2:#efe8db;
+    --ink:#22252c;
+    --ink-soft:#5b5e66;
+    --gold:#e6a44b;
+    --gold-deep:#d68a34;
+    --coral:#e07a5f;
+    --sage:#6f9c88;
+    --line:#e0d7c7;
+    --card:#fffdf8;
+    --shadow:0 1px 2px rgba(30,25,15,.05),0 8px 24px rgba(30,25,15,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(48px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 50% 118%, rgba(230,164,75,.95) 0%, rgba(224,122,95,.55) 26%, rgba(36,48,79,.15) 52%, transparent 66%),
+      linear-gradient(180deg,#111834 0%, #1b2444 46%, #2a2f52 100%);
+    color:#fdf7ec;
+    padding:calc(34px + env(safe-area-inset-top)) 24px 30px;
+    text-align:center;
+  }
+  .hero .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:rgba(253,247,236,.7);font-weight:600;margin:0 0 14px;
+  }
+  .count{
+    font-family:"Fraunces",serif;font-weight:500;
+    font-size:clamp(84px,30vw,128px);line-height:.86;
+    letter-spacing:-.02em;margin:0;
+    font-variant-numeric:tabular-nums;
+    text-shadow:0 2px 30px rgba(0,0,0,.25);
+  }
+  .count-label{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:400;
+    font-size:20px;margin:12px 0 0;color:#fdf3e2;
+  }
+  .count-sub{font-size:13px;color:rgba(253,247,236,.62);margin:4px 0 0;letter-spacing:.02em;}
+
+  .horizon{margin:24px auto 4px;max-width:340px;}
+  .horizon-track{height:2px;background:rgba(253,247,236,.22);border-radius:2px;position:relative;}
+  .horizon-fill{
+    position:absolute;left:0;top:0;height:100%;border-radius:2px;
+    background:linear-gradient(90deg,var(--coral),var(--gold));
+    box-shadow:0 0 12px rgba(230,164,75,.8);
+    transition:width .8s cubic-bezier(.22,1,.36,1);
+  }
+  .horizon-sun{
+    position:absolute;top:50%;width:12px;height:12px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 16px 4px rgba(230,164,75,.85);
+    transform:translate(-50%,-50%);transition:left .8s cubic-bezier(.22,1,.36,1);
+  }
+  .horizon-meta{
+    display:flex;justify-content:space-between;margin-top:10px;
+    font-size:11.5px;letter-spacing:.04em;color:rgba(253,247,236,.6);
+  }
+  .horizon-meta b{color:#fdf3e2;font-weight:600;}
+
+  /* ---------- INSPIRATION ---------- */
+  .inspire{
+    margin:-16px 16px 0;position:relative;z-index:2;
+    background:var(--card);border-radius:var(--radius);
+    box-shadow:var(--shadow);border:1px solid var(--line);
+    padding:20px 20px 16px;
+  }
+  .inspire-tag{
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px;
+  }
+  .inspire-tag::before{content:"";width:18px;height:1.5px;background:var(--gold);border-radius:2px;}
+  .inspire-body{font-family:"Fraunces",serif;font-size:19px;line-height:1.42;color:var(--ink);margin:0;font-weight:400;}
+  .inspire-body.story{font-size:17px;line-height:1.5;}
+  .inspire-src{margin:12px 0 0;font-size:13px;color:var(--ink-soft);font-weight:500;}
+  .inspire-src::before{content:"— ";}
+  .inspire-next{margin-top:14px;display:flex;justify-content:flex-end;}
+  .inspire-next button{
+    background:none;border:none;color:var(--gold-deep);font-family:inherit;
+    font-size:13px;font-weight:600;cursor:pointer;padding:6px 4px;
+    display:flex;align-items:center;gap:6px;letter-spacing:.02em;
+  }
+  .inspire-next button:active{opacity:.6;}
+  .inspire-next svg{width:15px;height:15px;}
+
+  /* ---------- TOPICS ---------- */
+  .board{padding:22px 16px 0;}
+  .board-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 4px 14px;}
+  .board-head h2{font-family:"Fraunces",serif;font-weight:500;font-size:22px;margin:0;letter-spacing:-.01em;}
+  .board-head .done-count{font-size:13px;color:var(--ink-soft);font-weight:500;font-variant-numeric:tabular-nums;}
+
+  .topic{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;
+  }
+  .topic.dragging{z-index:50;position:relative;box-shadow:0 14px 34px rgba(30,25,15,.20);opacity:.98;}
+  .topic-bar{display:flex;align-items:center;gap:10px;padding:16px 14px 16px 16px;cursor:pointer;user-select:none;}
+  .topic-caret{flex:none;width:20px;height:20px;color:var(--ink-soft);transition:transform .25s ease;}
+  .topic.open .topic-caret{transform:rotate(90deg);}
+  .topic-title{flex:1;min-width:0;font-weight:700;font-size:16px;letter-spacing:-.01em;}
+  .topic-title-input{
+    flex:1;font:inherit;font-weight:700;font-size:16px;border:1px solid var(--gold);
+    border-radius:8px;padding:6px 8px;background:#fff;color:var(--ink);
+  }
+  .topic-ring{flex:none;display:flex;align-items:center;gap:8px;}
+  .ring-txt{font-size:12.5px;color:var(--ink-soft);font-weight:600;font-variant-numeric:tabular-nums;}
+  .ring{width:26px;height:26px;flex:none;transform:rotate(-90deg);}
+  .ring circle{fill:none;stroke-width:3.5;}
+  .ring .bg{stroke:var(--paper-2);}
+  .ring .fg{stroke:var(--sage);stroke-linecap:round;transition:stroke-dashoffset .5s ease;}
+  .grip{
+    flex:none;display:grid;place-items:center;color:#cabfa8;
+    padding:8px 6px;margin:-6px -4px -6px 0;cursor:grab;touch-action:none;border-radius:8px;
+  }
+  .grip:active{cursor:grabbing;color:var(--gold-deep);}
+  .grip svg{width:18px;height:18px;pointer-events:none;display:block;}
+
+  .topic-body{display:none;padding:2px 12px 12px;}
+  .topic.open .topic-body{display:block;}
+
+  .step{display:flex;gap:11px;padding:11px 8px;border-top:1px solid var(--paper-2);align-items:flex-start;}
+  .step:first-child{border-top:none;}
+  .check{
+    flex:none;width:22px;height:22px;margin-top:1px;border-radius:7px;
+    border:2px solid #cdbfa8;background:#fff;cursor:pointer;display:grid;place-items:center;
+    transition:all .18s ease;
+  }
+  .check svg{width:13px;height:13px;color:#fff;opacity:0;transform:scale(.6);transition:all .18s ease;}
+  .step.done .check{background:var(--sage);border-color:var(--sage);}
+  .step.done .check svg{opacity:1;transform:scale(1);}
+  .step-main{flex:1;min-width:0;}
+  .step-title{font-size:15px;font-weight:500;color:var(--ink);word-wrap:break-word;}
+  .step.done .step-title{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:#c9bda6;}
+  .step-notes{font-size:13.5px;color:var(--ink-soft);margin-top:3px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;}
+  .step-meta{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;}
+  .chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.01em;background:var(--paper-2);color:var(--ink-soft);white-space:nowrap;}
+  .chip.soon{background:#fbeacb;color:#a9691a;}
+  .chip.over{background:#f7ddd4;color:#b34a2c;}
+  .chip.done{background:#e2efe9;color:#4a7d68;}
+  .step-tools{display:flex;gap:2px;flex:none;}
+  .icon-btn{background:none;border:none;padding:6px;cursor:pointer;color:#b3a892;border-radius:8px;display:grid;place-items:center;}
+  .icon-btn:active{background:var(--paper-2);}
+  .icon-btn svg{width:16px;height:16px;display:block;}
+  .icon-btn.danger:active{color:var(--coral);}
+
+  .adder{padding:8px;}
+  .add-step-btn,.add-topic-btn{
+    width:100%;border:1.5px dashed #d5c9b2;background:none;border-radius:12px;
+    padding:11px;color:var(--ink-soft);font:inherit;font-weight:600;font-size:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .add-step-btn:active,.add-topic-btn:active{background:var(--paper-2);}
+  .add-topic-btn{margin:2px 0 40px;border-color:#cbbfa6;}
+
+  .editor{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin:6px 8px 4px;display:grid;gap:9px;}
+  .editor input,.editor textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);width:100%;}
+  .editor textarea{resize:vertical;min-height:52px;line-height:1.45;}
+  .editor label{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:-4px;}
+  .editor input[type=date]{color:var(--ink);}
+  .editor-row{display:flex;gap:8px;justify-content:flex-end;margin-top:2px;}
+  .btn{font:inherit;font-weight:600;font-size:14px;border-radius:10px;padding:9px 16px;cursor:pointer;border:1px solid transparent;}
+  .btn.ghost{background:none;color:var(--ink-soft);}
+  .btn.solid{background:var(--night);color:#fdf7ec;}
+  .btn.solid:active{background:var(--night-2);}
+  .btn.ghost:active{background:var(--paper-2);}
+
+  .topic-foot{display:flex;justify-content:flex-end;gap:2px;padding:2px 8px 4px;}
+  .topic-foot .icon-btn{color:#c3b8a1;display:flex;align-items:center;padding:7px 9px;}
+  .topic-foot .icon-btn span{font-size:12px;font-weight:600;margin-left:5px;}
+
+  .footer{text-align:center;color:var(--ink-soft);font-size:12px;padding:8px 24px 20px;opacity:.8;}
+  .footer b{font-weight:600;color:var(--ink);}
+
+  /* substeps */
+  .substeps{margin-top:9px;display:flex;flex-direction:column;gap:7px;}
+  .sub{display:flex;align-items:center;gap:8px;}
+  .sub-name{flex:1;min-width:0;font-size:14px;color:var(--ink);word-wrap:break-word;line-height:1.35;}
+  .step.done .sub-name{color:var(--ink-soft);}
+  .sub-status{border:none;font:inherit;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;cursor:pointer;white-space:nowrap;letter-spacing:.02em;flex:none;}
+  .sub-status:active{transform:scale(.96);}
+  .sub-del{background:none;border:none;color:#c9bda6;padding:4px;cursor:pointer;display:grid;place-items:center;flex:none;}
+  .sub-del:active{color:var(--coral);}
+  .sub-del svg{width:14px;height:14px;display:block;}
+  .stage0{background:var(--paper-2);color:var(--ink-soft);}
+  .stage1{background:#dde8f3;color:#3f6187;}
+  .stage2{background:#fbeacb;color:#a9691a;}
+  .stage3{background:#f7ddd4;color:#b34a2c;}
+  .stage4{background:#e9ddf3;color:#6b4a86;}
+  .stage5{background:#dcefe6;color:#3f7862;}
+  .sub-add-link{align-self:flex-start;background:none;border:none;color:var(--gold-deep);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:3px 2px;display:flex;align-items:center;gap:5px;}
+  .sub-add-link:active{opacity:.6;}
+  .sub-add-link svg{width:14px;height:14px;}
+  .add-sub-inline{display:flex;gap:6px;margin-top:2px;}
+  .add-sub-inline input{flex:1;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);}
+  .check.auto{cursor:default;}
+  .step-grip,.sub-grip{flex:none;display:grid;place-items:center;color:#cfc4ad;padding:6px 4px;cursor:grab;touch-action:none;border-radius:7px;background:none;border:none;}
+  .step-grip:active,.sub-grip:active{cursor:grabbing;color:var(--gold-deep);}
+  .step-grip svg{width:16px;height:16px;pointer-events:none;display:block;}
+  .sub-grip svg{width:15px;height:15px;pointer-events:none;display:block;}
+  .step.dragging{background:var(--card);box-shadow:0 10px 24px rgba(30,25,15,.16);border-radius:12px;border-top-color:transparent;}
+  .sub.dragging{background:var(--card);box-shadow:0 8px 18px rgba(30,25,15,.14);border-radius:10px;}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;}}
+  .fade{animation:fade .5s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Road to Lisbon</p>
+    <h1 class="count" id="count">—</h1>
+    <p class="count-label" id="countLabel">days to go</p>
+    <p class="count-sub" id="countDate">Friday 19 December 2026</p>
+    <div class="horizon">
+      <div class="horizon-track">
+        <div class="horizon-fill" id="hFill" style="width:0%"></div>
+        <div class="horizon-sun" id="hSun" style="left:0%"></div>
+      </div>
+      <div class="horizon-meta">
+        <span id="progText"><b>0</b> of 0 done</span>
+        <span id="progPct">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="inspire" id="inspire" aria-live="polite">
+    <p class="inspire-tag">You've got this</p>
+    <p class="inspire-body" id="inspBody"></p>
+    <p class="inspire-src" id="inspSrc" hidden></p>
+    <div class="inspire-next">
+      <button id="nextInsp" aria-label="Show another">
+        Another
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <main class="board">
+    <div class="board-head">
+      <h2>The list</h2>
+      <span class="done-count" id="doneCount"></span>
+    </div>
+    <div id="topics"></div>
+    <button class="add-topic-btn" id="addTopic">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Add a topic
+    </button>
+  </main>
+
+  <p class="footer">Saved on this device. Drag the handle to reorder.<br><b>December 19</b> — welcome home.</p>
+</div>
+
+<script>
+"use strict";
+
+const TARGET = new Date(2026, 11, 19);
+const STORE_KEY = "horizon-state-v2";
+function uid(){ return Math.random().toString(36).slice(2,9); }
+const STAGES=["Applied","HR Screener","Loop","Negotiation","Offer","Accepted"];
+function isStepDone(step){ return (step.subs && step.subs.length) ? step.subs.some(s=>s.status===STAGES.length-1) : !!step.done; }
+
+const SEED = {
+  topics: [
+    { id:uid(), name:"Communication", open:false, steps:[
+      { id:uid(), title:"Family — mine", date:"", notes:"", done:false },
+      { id:uid(), title:"Family — Teresa's", date:"", notes:"", done:false },
+      { id:uid(), title:"Friends", date:"", notes:"", done:false },
+      { id:uid(), title:"LinkedIn post", date:"", notes:"", done:false },
+    ]},
+    { id:uid(), name:"Exit follow-up", open:false, steps:[
+      { id:uid(), title:"SG process — confirm the timeline this week", date:"2026-07-11", notes:"Tight window — pin the deadline before deliberating.", done:false },
+      { id:uid(), title:"Get the initial read; decide on next steps", date:"", notes:"", done:false },
+      { id:uid(), title:"DE counsel — equity recovery: book first consult", date:"2026-07-20", notes:"~€190 Erstberatung. Frame it as an LTIP/equity matter, not a dismissal.", done:false },
+      { id:uid(), title:"Prep DE brief + gather the Participation Agreement", date:"", notes:"Governing-law clause, leaver definitions, the forfeiture provision.", done:false },
+    ]},
+    { id:uid(), name:"Finances & harvest", open:false, steps:[
+      { id:uid(), title:"Open IBKR; start Moomoo → EU broker groundwork", date:"", notes:"", done:false },
+      { id:uid(), title:"Sell committed cash (house deposit + SG living) into EUR/SGD high-interest", date:"", notes:"Currency-match: EUR money in EUR, SGD money in SGD.", done:false },
+      { id:uid(), title:"Confirm residency cutoff date with a cross-border adviser", date:"", notes:"The date the harvest window closes. Bulletproof this.", done:false },
+      { id:uid(), title:"Harvest remaining stock at 0% — just before the move, still non-resident", date:"2026-12-05", notes:"Sell (and rebuy if staying invested) before residency starts.", done:false },
+      { id:uid(), title:"Redeploy into EU-domiciled UCITS after landing", date:"", notes:"Diversified core, less concentrated than today.", done:false },
+    ]},
+    { id:uid(), name:"Miraflores / property", open:false, steps:[
+      { id:uid(), title:"Add the protection clauses into the CPCV", date:"", notes:"Financing contingency, insolvency, penalty symmetry, assignment consent.", done:false },
+      { id:uid(), title:"Confirm house-sale (€345K) completion + reinvestment-relief check", date:"", notes:"Is the Escritura done or just agreed? Any primary-residence relief in play?", done:false },
+      { id:uid(), title:"Line up the €630K completion cash in EUR", date:"", notes:"", done:false },
+      { id:uid(), title:"Financing — assess only if proceeding, ~2–3 months before Escritura", date:"2027-04-01", notes:"Conditional on the apartment holding + income/means to secure a loan.", done:false },
+    ]},
+    { id:uid(), name:"Family & school", open:false, steps:[
+      { id:uid(), title:"Nexus written withdrawal notice — all 3 girls — before 01 Nov", date:"2026-11-01", notes:"Recovers Semester 2 course fees. Hard cliff: 0% after 01 Nov.", done:false },
+      { id:uid(), title:"Find a Portugal school — January / Term 2 start", date:"2026-10-15", notes:"Applications take time. Start the shortlist early.", done:false },
+      { id:uid(), title:"School records / transfer docs for PT enrolment", date:"", notes:"", done:false },
+    ]},
+    { id:uid(), name:"Job hunting & networking", open:false, steps:[
+      { id:uid(), title:"First pass at the job boards — shortlist roles that fit", date:"", notes:"VP/Head of Design, Head of Product, CPO at the right startup.", done:false },
+      { id:uid(), title:"Refresh the portfolio", date:"", notes:"", done:false },
+      { id:uid(), title:"Update the CV / resume", date:"", notes:"", done:false },
+      { id:uid(), title:"Reach out to the network — warm, no ask yet", date:"", notes:"Reconnect first; the roles come from the relationships.", done:false },
+      { id:uid(), title:"List target companies + EU / remote recruiters", date:"", notes:"", done:false },
+      { id:uid(), title:"Tune LinkedIn — open to the right conversations", date:"", notes:"", done:false },
+    ]},
+    { id:uid(), name:"Self & growth (Aug–Dec)", open:false, steps:[
+      { id:uid(), title:"Upskilling: Figma + AI — sharpen the IC chops", date:"", notes:"", done:false },
+      { id:uid(), title:"Upskilling: Product management track — toward a CPO path", date:"", notes:"Position for a startup CPO switch.", done:false },
+      { id:uid(), title:"Building: plan & explore the ideas", date:"", notes:"", done:false },
+      { id:uid(), title:"Fitness plan — structure it", date:"", notes:"", done:false },
+      { id:uid(), title:"Family time — guard this line", date:"", notes:"As fiercely as a work deadline.", done:false },
+    ]},
+    { id:uid(), name:"Travel & region", open:false, steps:[
+      { id:uid(), title:"Africa", date:"2026-10-01", notes:"", done:false },
+      { id:uid(), title:"Japan", date:"2026-11-01", notes:"", done:false },
+      { id:uid(), title:"Shortlist a few more regional trips — enjoy it while we're here", date:"", notes:"", done:false },
+    ]},
+    { id:uid(), name:"The move", open:false, steps:[
+      { id:uid(), title:"Sort belongings — sell or donate what's not coming", date:"", notes:"Start early; it always takes longer than you think.", done:false },
+      { id:uid(), title:"Pack & book shipping for the rest — get quotes early", date:"", notes:"Sea freight to Portugal has long lead times.", done:false },
+      { id:uid(), title:"Cancel the rental contract — give due notice", date:"", notes:"Check the notice period in the lease and count back from Dec 19.", done:false },
+      { id:uid(), title:"Transfer or close utilities & services", date:"", notes:"", done:false },
+      { id:uid(), title:"Flights & logistics for Dec 19", date:"2026-12-19", notes:"", done:false },
+      { id:uid(), title:"Wind down SG admin — bank, subscriptions, address", date:"", notes:"", done:false },
+    ]},
+  ]
+};
+
+const INSPIRATION = [
+  { type:"quote", text:"A career break is a comma, not a full stop. The sentence keeps going — and it's yours to finish." },
+  { type:"quote", text:"You are not your title. The title was a role you played brilliantly; the person who played it is still fully here." },
+  { type:"quote", text:"The runway isn't time you're losing. It's the whole point — the room you built so this decision could be made calmly, not under duress." },
+  { type:"story", text:"Steve Jobs was forced out of the company he founded in 1985. He spent the next twelve years building NeXT and Pixar, then returned to Apple in 1997 to lead the greatest run in its history. The exit wasn't the end of the story — it was the middle of it.", src:"Steve Jobs" },
+  { type:"story", text:"Every seven years, designer Stefan Sagmeister closes his studio entirely and takes a full year off — no clients, no deadlines. He credits those sabbaticals with fuelling the most original work of the seven years that follow.", src:"Stefan Sagmeister" },
+  { type:"quote", text:"Rest is not the opposite of ambition. Some of the clearest thinking of your life happens in the gap between two chapters." },
+  { type:"story", text:"Bill Gates famously disappears twice a year for a solitary Think Week — no meetings, just reading and thinking. Stepping back from the day-to-day is where he does some of his most consequential work, not less.", src:"Bill Gates" },
+  { type:"quote", text:"Three daughters will remember the autumn their dad cooked, showed up, and was actually present. That is not a gap on a CV. That is the CV." },
+  { type:"story", text:"James Dyson spent years and 5,127 failed prototypes in the wilderness before his vacuum worked. The stretch that looked like nothing was happening was the stretch that built everything.", src:"James Dyson" },
+  { type:"quote", text:"Discovery is getting rarer and more valuable while execution gets commoditised. A leader who takes time to think clearly is investing in exactly what the market is short on." },
+  { type:"story", text:"Lin-Manuel Miranda picked up a biography on holiday, precisely because he'd given himself the space to. That vacation read became Hamilton. Breakthroughs tend to arrive in the room you make for them.", src:"Lin-Manuel Miranda" },
+  { type:"quote", text:"You built a rock-solid sense of who you are independent of the org chart. That was the real asset all along — and no letter can revoke it." },
+  { type:"quote", text:"Move deliberately, not defensively. You have the base to choose your next role rather than grab it. Very few people get to say that." },
+  { type:"story", text:"It's a well-worn path in design and product leadership: a reorg ends one chapter, a stretch of travelling, retraining and rebuilding follows, and the person comes back sharper — often into a bigger seat than the one they left. The break is frequently the thing they later point to as the turn.", src:"the usual shape of it" },
+  { type:"quote", text:"Fitness comeback, new craft, new venture, a country that feels like home. This isn't a hole to climb out of. It's a runway you're taking off from." },
+  { type:"quote", text:"Senna didn't win by gripping the wheel tighter through the corner. He found the line. You're between corners — find the line." },
+];
+
+/* ---------------- persistence ---------------- */
+let state = null;
+async function load(){
+  try{
+    const r = await window.storage.get(STORE_KEY);
+    if(r && r.value){ state = JSON.parse(r.value); return; }
+  }catch(e){}
+  state = structuredClone(SEED);
+}
+let saveTimer=null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{ try{ await window.storage.set(STORE_KEY, JSON.stringify(state)); }catch(e){} },120);
+}
+
+/* ---------------- date helpers ---------------- */
+const DAY=86400000;
+function startOfDay(d){ const x=new Date(d); x.setHours(0,0,0,0); return x; }
+function daysBetween(a,b){ return Math.round((startOfDay(b)-startOfDay(a))/DAY); }
+function fmtDate(iso){ if(!iso) return ""; const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{day:"numeric",month:"short"}); }
+function diffFrom(iso){ return daysBetween(new Date(), new Date(+iso.slice(0,4), +iso.slice(5,7)-1, +iso.slice(8,10))); }
+function chipClass(iso,done){ if(done) return "done"; if(!iso) return ""; const d=diffFrom(iso); if(d<0) return "over"; if(d<=14) return "soon"; return ""; }
+function chipLabel(iso,done){
+  if(!iso) return ""; const d=diffFrom(iso); const base=fmtDate(iso);
+  if(done) return base; if(d<0) return base+" · overdue"; if(d===0) return base+" · today"; if(d<=14) return base+" · "+d+"d"; return base;
+}
+
+/* ---------------- counts ---------------- */
+function renderCounts(){
+  const d=daysBetween(new Date(),TARGET);
+  document.getElementById("count").textContent = d>0 ? d : (d===0 ? "0" : "✈");
+  document.getElementById("countLabel").textContent = d>1?"days to go":(d===1?"one day to go":(d===0?"today — welcome home":"you've arrived"));
+  document.getElementById("countDate").textContent = TARGET.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  let total=0,done=0; state.topics.forEach(t=>t.steps.forEach(s=>{total++; if(isStepDone(s))done++;}));
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById("hFill").style.width=pct+"%";
+  document.getElementById("hSun").style.left=pct+"%";
+  document.getElementById("progText").innerHTML="<b>"+done+"</b> of "+total+" done";
+  document.getElementById("progPct").textContent=pct+"%";
+  document.getElementById("doneCount").textContent=done+" / "+total+" complete";
+}
+
+/* ---------------- icons ---------------- */
+const IC={
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>',
+  caret:'<svg class="topic-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  grip:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>'
+};
+function ringSVG(done,total){
+  const r=10,c=2*Math.PI*r,off=c*(1-(total?done/total:0));
+  return `<svg class="ring" viewBox="0 0 26 26"><circle class="bg" cx="13" cy="13" r="${r}"></circle><circle class="fg" cx="13" cy="13" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"></circle></svg>`;
+}
+
+/* ---------------- render ---------------- */
+const topicsEl=document.getElementById("topics");
+function render(){
+  renderCounts();
+  topicsEl.innerHTML="";
+  state.topics.forEach(topic=>{
+    const total=topic.steps.length, done=topic.steps.filter(isStepDone).length;
+    const el=document.createElement("section");
+    el.className="topic"+(topic.open?" open":""); el.dataset.id=topic.id;
+
+    const bar=document.createElement("div");
+    bar.className="topic-bar";
+    bar.innerHTML=`${IC.caret}<div class="topic-title"></div><div class="topic-ring"><span class="ring-txt">${done}/${total}</span>${ringSVG(done,total)}</div><div class="grip" aria-label="Drag to reorder">${IC.grip}</div>`;
+    bar.querySelector(".topic-title").textContent=topic.name;
+    bar.addEventListener("click",()=>{ topic.open=!topic.open; save(); render(); });
+    const grip=bar.querySelector(".grip");
+    grip.addEventListener("click",e=>e.stopPropagation());
+    grip.addEventListener("pointerdown",e=>startReorder(el,grip,e,[...topicsEl.children],state.topics));
+    el.appendChild(bar);
+
+    const body=document.createElement("div");
+    body.className="topic-body";
+    topic.steps.forEach(step=>body.appendChild(renderStep(topic,step)));
+
+    const adder=document.createElement("div"); adder.className="adder";
+    const addBtn=document.createElement("button"); addBtn.className="add-step-btn";
+    addBtn.innerHTML=IC.plus+" Add a step";
+    addBtn.addEventListener("click",()=>openStepEditor(topic,null,adder));
+    adder.appendChild(addBtn); body.appendChild(adder);
+
+    const foot=document.createElement("div"); foot.className="topic-foot";
+    const ren=document.createElement("button"); ren.className="icon-btn"; ren.setAttribute("aria-label","Rename topic");
+    ren.innerHTML=IC.edit+"<span>Rename</span>"; ren.addEventListener("click",()=>renameTopic(topic,bar));
+    const del=document.createElement("button"); del.className="icon-btn danger"; del.setAttribute("aria-label","Delete topic");
+    del.innerHTML=IC.trash+"<span>Delete</span>";
+    del.addEventListener("click",()=>{ if(confirm(`Delete "${topic.name}" and its ${total} step${total===1?"":"s"}?`)){ state.topics=state.topics.filter(t=>t.id!==topic.id); save(); render(); } });
+    foot.appendChild(ren); foot.appendChild(del); body.appendChild(foot);
+
+    el.appendChild(body);
+    topicsEl.appendChild(el);
+  });
+}
+function renderStep(topic,step){
+  if(!step.subs) step.subs=[];
+  const done=isStepDone(step);
+  const hasSubs=step.subs.length>0;
+  const row=document.createElement("div"); row.className="step"+(done?" done":"");
+  const chip=step.date?`<span class="chip ${chipClass(step.date,done)}">${chipLabel(step.date,done)}</span>`:"";
+  const notes=step.notes?`<div class="step-notes">${escapeHtml(step.notes)}</div>`:"";
+  row.innerHTML=`
+    <button class="check${hasSubs?" auto":""}" aria-label="Toggle done">${IC.check}</button>
+    <div class="step-main"><div class="step-title"></div>${notes}${chip?`<div class="step-meta">${chip}</div>`:""}<div class="substeps"></div></div>
+    <div class="step-tools"><button class="step-grip" aria-label="Drag to reorder">${IC.grip}</button><button class="icon-btn" aria-label="Edit step">${IC.edit}</button><button class="icon-btn danger" aria-label="Delete step">${IC.trash}</button></div>`;
+  row.querySelector(".step-title").textContent=step.title;
+  const sgrip=row.querySelector(".step-grip");
+  sgrip.addEventListener("click",e=>e.stopPropagation());
+  sgrip.addEventListener("pointerdown",e=>startReorder(row,sgrip,e,[...row.parentElement.querySelectorAll(":scope > .step")],topic.steps));
+  const check=row.querySelector(".check");
+  if(!hasSubs){ check.addEventListener("click",()=>{ step.done=!step.done; save(); render(); }); }
+  const tools=row.querySelectorAll(".step-tools .icon-btn");
+  tools[0].addEventListener("click",()=>openStepEditor(topic,step,row));
+  tools[1].addEventListener("click",()=>{ if(confirm("Delete this step?")){ topic.steps=topic.steps.filter(s=>s.id!==step.id); save(); render(); } });
+  const subWrap=row.querySelector(".substeps");
+  step.subs.forEach(sub=>subWrap.appendChild(renderSub(step,sub)));
+  const addLink=document.createElement("button"); addLink.className="sub-add-link";
+  addLink.innerHTML=IC.plus+" sub-step";
+  addLink.addEventListener("click",()=>addSubInline(step,subWrap,addLink));
+  subWrap.appendChild(addLink);
+  return row;
+}
+function renderSub(step,sub){
+  const el=document.createElement("div"); el.className="sub";
+  el.innerHTML=`<span class="sub-name"></span><button class="sub-status stage${sub.status}">${STAGES[sub.status]}</button><button class="sub-del" aria-label="Remove sub-step">${IC.x}</button><button class="sub-grip" aria-label="Drag to reorder">${IC.grip}</button>`;
+  el.querySelector(".sub-name").textContent=sub.name;
+  el.querySelector(".sub-status").addEventListener("click",()=>{ sub.status=(sub.status+1)%STAGES.length; save(); render(); });
+  el.querySelector(".sub-del").addEventListener("click",()=>{ step.subs=step.subs.filter(s=>s.id!==sub.id); save(); render(); });
+  const subgrip=el.querySelector(".sub-grip");
+  subgrip.addEventListener("pointerdown",e=>startReorder(el,subgrip,e,[...el.parentElement.querySelectorAll(":scope > .sub")],step.subs));
+  return el;
+}
+function addSubInline(step,wrap,link){
+  const box=document.createElement("div"); box.className="add-sub-inline fade";
+  box.innerHTML=`<input type="text" placeholder="Company / sub-step name" /><button class="btn solid" style="padding:8px 14px">Add</button>`;
+  link.replaceWith(box);
+  const inp=box.querySelector("input"); inp.focus();
+  const commit=()=>{ const v=inp.value.trim(); if(v){ step.subs.push({id:uid(),name:v,status:0}); save(); render(); } else { render(); } };
+  box.querySelector("button").addEventListener("click",commit);
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter")commit(); if(e.key==="Escape")render(); });
+}
+
+/* ---------------- generic drag to reorder ---------------- */
+let rdr=null;
+function startReorder(itemEl, handle, e, siblings, arr){
+  e.preventDefault(); e.stopPropagation();
+  const startIndex=siblings.indexOf(itemEl);
+  if(startIndex<0) return;
+  const rects=siblings.map(c=>c.getBoundingClientRect());
+  let gap=0;
+  if(rects.length>1) gap=Math.max(0, rects[1].top-(rects[0].top+rects[0].height));
+  const stepH=rects[startIndex].height+gap;
+  rdr={itemEl,handle,siblings,rects,arr,startIndex,target:startIndex,startY:e.clientY,stepH,pid:e.pointerId};
+  itemEl.classList.add("dragging");
+  itemEl.style.transition="none"; itemEl.style.zIndex="60"; itemEl.style.position="relative";
+  siblings.forEach(c=>{ if(c!==itemEl) c.style.transition="transform .16s ease"; });
+  document.body.style.userSelect="none";
+  try{ handle.setPointerCapture(e.pointerId); }catch(_){}
+  handle.addEventListener("pointermove",onReorderMove);
+  handle.addEventListener("pointerup",onReorderEnd);
+  handle.addEventListener("pointercancel",onReorderEnd);
+}
+function onReorderMove(e){
+  if(!rdr) return;
+  const dy=e.clientY-rdr.startY;
+  rdr.itemEl.style.transform=`translateY(${dy}px)`;
+  const center=rdr.rects[rdr.startIndex].top+rdr.rects[rdr.startIndex].height/2+dy;
+  let count=0;
+  for(let i=0;i<rdr.rects.length;i++){ if(i===rdr.startIndex) continue; const c=rdr.rects[i].top+rdr.rects[i].height/2; if(c<center) count++; }
+  rdr.target=count;
+  rdr.siblings.forEach((card,i)=>{
+    if(i===rdr.startIndex) return;
+    let shift=0;
+    if(rdr.target<rdr.startIndex && i>=rdr.target && i<rdr.startIndex) shift=rdr.stepH;
+    else if(rdr.target>rdr.startIndex && i>rdr.startIndex && i<=rdr.target) shift=-rdr.stepH;
+    card.style.transform= shift?`translateY(${shift}px)`:"";
+  });
+}
+function onReorderEnd(){
+  if(!rdr) return;
+  const {startIndex,target,handle,siblings,itemEl,arr,pid}=rdr;
+  siblings.forEach(c=>{ c.style.transition=""; c.style.transform=""; c.style.zIndex=""; c.style.position=""; });
+  itemEl.classList.remove("dragging");
+  document.body.style.userSelect="";
+  try{ handle.releasePointerCapture(pid); }catch(_){}
+  handle.removeEventListener("pointermove",onReorderMove);
+  handle.removeEventListener("pointerup",onReorderEnd);
+  handle.removeEventListener("pointercancel",onReorderEnd);
+  rdr=null;
+  if(target!==startIndex){ const [it]=arr.splice(startIndex,1); arr.splice(target,0,it); save(); }
+  render();
+}
+
+/* ---------------- editors ---------------- */
+function openStepEditor(topic,step,anchor){
+  const isNew=!step;
+  const ed=document.createElement("div"); ed.className="editor fade";
+  ed.innerHTML=`
+    <input type="text" class="e-title" placeholder="What needs doing?" />
+    <label>Target date (optional)</label>
+    <input type="date" class="e-date" />
+    <label>Notes (optional)</label>
+    <textarea class="e-notes" placeholder="Any detail worth keeping"></textarea>
+    <div class="editor-row"><button class="btn ghost e-cancel">Cancel</button><button class="btn solid e-save">${isNew?"Add step":"Save"}</button></div>`;
+  ed.querySelector(".e-title").value=step?step.title:"";
+  ed.querySelector(".e-date").value=step?step.date||"":"";
+  ed.querySelector(".e-notes").value=step?step.notes||"":"";
+  anchor.replaceWith(ed);
+  const ti=ed.querySelector(".e-title"); ti.focus();
+  ed.querySelector(".e-cancel").addEventListener("click",render);
+  ed.querySelector(".e-save").addEventListener("click",()=>{
+    const title=ti.value.trim(); if(!title){ ti.focus(); return; }
+    const date=ed.querySelector(".e-date").value, notes=ed.querySelector(".e-notes").value.trim();
+    if(isNew){ topic.steps.push({id:uid(),title,date,notes,done:false}); }
+    else { step.title=title; step.date=date; step.notes=notes; }
+    save(); render();
+  });
+}
+function renameTopic(topic,bar){
+  const titleEl=bar.querySelector(".topic-title");
+  const input=document.createElement("input"); input.className="topic-title-input"; input.value=topic.name;
+  titleEl.replaceWith(input); input.focus(); input.select();
+  const commit=()=>{ const v=input.value.trim(); if(v)topic.name=v; save(); render(); };
+  input.addEventListener("keydown",e=>{ if(e.key==="Enter")commit(); if(e.key==="Escape")render(); });
+  input.addEventListener("blur",commit);
+  input.addEventListener("click",e=>e.stopPropagation());
+}
+document.getElementById("addTopic").addEventListener("click",()=>{
+  const name=prompt("Name this topic");
+  if(name && name.trim()){ state.topics.push({id:uid(),name:name.trim(),open:true,steps:[]}); save(); render(); window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}); }
+});
+
+/* ---------------- inspiration ---------------- */
+let inspOrder=[], inspPos=0;
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function showInsp(){
+  const item=inspOrder[inspPos%inspOrder.length];
+  const b=document.getElementById("inspBody"), s=document.getElementById("inspSrc");
+  b.className="inspire-body"+(item.type==="story"?" story":""); b.textContent=item.text;
+  b.parentElement.classList.remove("fade"); void b.offsetWidth; b.parentElement.classList.add("fade");
+  if(item.src){ s.hidden=false; s.textContent=item.src; } else { s.hidden=true; }
+}
+document.getElementById("nextInsp").addEventListener("click",()=>{ inspPos++; showInsp(); });
+function escapeHtml(str){ return str.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+(async function init(){
+  await load();
+  if(!state.topics.some(t=>t.name==="Communication")){
+    state.topics.unshift({id:uid(),name:"Communication",open:false,steps:[
+      {id:uid(),title:"Family — mine",date:"",notes:"",done:false},
+      {id:uid(),title:"Family — Teresa's",date:"",notes:"",done:false},
+      {id:uid(),title:"Friends",date:"",notes:"",done:false},
+      {id:uid(),title:"LinkedIn post",date:"",notes:"",done:false},
+    ]});
+    save();
+  }
+  if(!state._orderFix){
+    const ORDER={
+      "Exit follow-up":[
+        "SG process — confirm the timeline this week",
+        "Get the initial read; decide on next steps",
+        "Prep DE brief + gather the Participation Agreement",
+        "DE counsel — equity recovery: book first consult"
+      ],
+      "Finances & harvest":[
+        "Confirm residency cutoff date with a cross-border adviser",
+        "Open IBKR; start Moomoo → EU broker groundwork",
+        "Sell committed cash (house deposit + SG living) into EUR/SGD high-interest",
+        "Harvest remaining stock at 0% — just before the move, still non-resident",
+        "Redeploy into EU-domiciled UCITS after landing"
+      ],
+      "Family & school":[
+        "Find a Portugal school — January / Term 2 start",
+        "School records / transfer docs for PT enrolment",
+        "Nexus written withdrawal notice — all 3 girls — before 01 Nov"
+      ],
+      "Job hunting & networking":[
+        "Refresh the portfolio",
+        "Update the CV / resume",
+        "Tune LinkedIn — open to the right conversations",
+        "First pass at the job boards — shortlist roles that fit",
+        "List target companies + EU / remote recruiters",
+        "Reach out to the network — warm, no ask yet"
+      ]
+    };
+    state.topics.forEach(t=>{
+      const canon=ORDER[t.name]; if(!canon) return;
+      t.steps.sort((a,b)=>{ const ia=canon.indexOf(a.title), ib=canon.indexOf(b.title); return (ia===-1?999:ia)-(ib===-1?999:ib); });
+    });
+    state._orderFix=true; save();
+  }
+  inspOrder=shuffle(INSPIRATION.slice()); showInsp(); render();
+})();
+</script>
+</body>
+</html>
